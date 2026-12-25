@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Frontier, LLC. — Software Consulting &amp; Music Publishing Administration</title>
+  <meta
+    name="description"
+    content="Wild Frontier, LLC. provides independent IT &amp; software consulting and music publishing administration, uniting disciplined engineering with accurate rights stewardship."
+  />
+  <meta property="og:title" content="Wild Frontier, LLC. — Software Consulting &amp; Music Publishing" />
+  <meta
+    property="og:description"
+    content="Independent IT &amp; software consulting and music publishing administration under one roof."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.wfrnt.com/" />
+  <meta name="theme-color" content="#F7F5F0" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181D'/%3E%3Cpath d='M13 38 L21 22 L28 36 L34 25 L41 38' fill='none' stroke='%23F7F5F0' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='38' r='4' fill='%23C2884A'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --bg-elevated: #FFFFFF;
+      --bg-muted: #EFECE5;
+      --bg-dark: #14181D;
+      --bg-dark-card: #1C2229;
+      --ink: #16191D;
+      --ink-secondary: #4B525C;
+      --ink-tertiary: #6C7480;
+      --ink-on-dark: #F4F2EC;
+      --ink-on-dark-muted: #AEB5BE;
+      --line: #DFDBD2;
+      --line-dark: rgba(244, 242, 236, 0.14);
+      --accent-tech: #1B4D4B;
+      --accent-tech-soft: rgba(27, 77, 75, 0.08);
+      --accent-music: #9C6B3B;
+      --accent-music-soft: rgba(156, 107, 59, 0.10);
+      --accent-music-bright: #D19B63;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --shadow-card: 0 1px 2px rgba(20, 24, 29, 0.04), 0 10px 28px rgba(20, 24, 29, 0.05);
+      --max-w: 1120px;
+      --nav-h: 72px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-h);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--bg);
+    }
+
+    h1, h2, h3, h4, p, ul, ol, figure {
+      margin: 0;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-tech);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .serif {
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(247, 245, 240, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      color: var(--ink-tertiary);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a {
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-tech);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: var(--nav-h) 0 auto 0;
+      z-index: 99;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 24px 28px;
+      box-shadow: 0 18px 38px rgba(20, 24, 29, 0.08);
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 12px 0;
+      font-size: 1rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+      margin-top: 12px;
+      text-align: center;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-tech);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 88px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.88fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-tech);
+      box-shadow: 12px 0 0 var(--accent-music);
+      margin-right: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.65rem, 4.7vw, 4.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 22px;
+      text-wrap: balance;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-tech);
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .hero-visual {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-visual-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-tertiary);
+    }
+
+    .hero-visual svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Section base */
+    .section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-dark {
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--ink-tertiary);
+      margin-bottom: 14px;
+    }
+
+    .section-label-tech {
+      color: var(--accent-tech);
+    }
+
+    .section-label-music {
+      color: var(--accent-music);
+    }
+
+    .section-dark .section-label {
+      color: var(--accent-music-bright);
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title em {
+      font-style: italic;
+    }
+
+    .section-intro {
+      color: var(--ink-secondary);
+      font-size: 1.04rem;
+      max-width: 60ch;
+    }
+
+    .section-dark .section-intro {
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Overview Pillars */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .pillar-card.tech:hover {
+      border-color: var(--accent-tech);
+    }
+
+    .pillar-card.music:hover {
+      border-color: var(--accent-music);
+    }
+
+    .pillar-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      width: fit-content;
+      margin-bottom: 18px;
+    }
+
+    .pillar-card.tech .pillar-tag {
+      background: var(--accent-tech-soft);
+      color: var(--accent-tech);
+    }
+
+    .pillar-card.music .pillar-tag {
+      background: var(--accent-music-soft);
+      color: var(--accent-music);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.015em;
+    }
+
+    .pillar-card p {
+      color: var(--ink-secondary);
+      font-size: 0.97rem;
+    }
+
+    .pillar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    .pillar-card.tech .pillar-link {
+      color: var(--accent-tech);
+    }
+
+    .pillar-card.music .pillar-link {
+      color: var(--accent-music);
+    }
+
+    .pillar-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Capability Grid */
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .capability-item {
+      background: var(--bg-elevated);
+      padding: 32px;
+    }
+
+    .capability-num {
+      display: block;
+      color: var(--ink-tertiary);
+      margin-bottom: 14px;
+    }
+
+    .tech-section .capability-num {
+      color: var(--accent-tech);
+    }
+
+    .music-section .capability-num {
+      color: var(--accent-music);
+    }
+
+    .capability-item h3 {
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .capability-item p {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Featured Venture */
+    .venture-bar {
+      margin-top: 28px;
+      padding: 24px 28px;
+      background: var(--bg-muted);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .venture-bar-copy {
+      max-width: 64ch;
+    }
+
+    .venture-bar-copy strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .venture-bar-copy p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .venture-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .venture-link:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Publishing Note */
+    .subtle-note {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-left: 3px solid var(--accent-music);
+      background: var(--accent-music-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Approach (Dark) */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .approach-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 30px;
+    }
+
+    .approach-card .mono {
+      display: block;
+      color: var(--accent-music-bright);
+      margin-bottom: 18px;
+    }
+
+    .approach-card h3 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .approach-card p {
+      font-size: 0.94rem;
+      color: var(--ink-on-dark-muted);
+      line-height: 1.65;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contact-detail-list {
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-detail-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact-detail-label {
+      color: var(--ink-tertiary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .contact-email-val {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .contact-email-val:hover {
+      color: var(--accent-tech);
+    }
+
+    .copy-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .contact-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-card-sub {
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent-tech);
+      background: #FFFFFF;
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-hint {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-tertiary);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px 0 48px;
+      background: var(--bg);
+      font-size: 0.88rem;
+      color: var(--ink-tertiary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-head,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 56px 0 64px;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .pillar-grid,
+      .capability-grid,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: 24px;
+      }
+
+      .hero-visual {
+        padding: 20px;
+      }
+
+      .hero-visual-caption {
+        font-size: 0.66rem;
+        letter-spacing: 0.05em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wild Frontier, LLC. Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#14181D" />
+          <path d="M13 39 L21 22 L28 36 L34 25 L41 39" stroke="#F7F5F0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="49" cy="39" r="4" fill="#C2884A" />
+        </svg>
+        <span>Wild Frontier <span class="brand-sub">LLC.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#consulting">Software Consulting</a>
+        <a href="#publishing">Music Publishing</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+
+      <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#consulting">Software Consulting</a>
+    <a href="#publishing">Music Publishing</a>
+    <a href="#approach">Approach</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow mono">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Wild Frontier, LLC. &middot; Est. 2012
+          </p>
+          <h1 class="hero-title serif">
+            Software engineering &amp; <em>rights stewardship</em> built to endure.
+          </h1>
+          <p class="hero-lead">
+            Wild Frontier, LLC. is an independent practice focused on two disciplines: practical IT &amp; software consulting and structured music publishing administration. We help organizations build reliable systems and keep creative catalogs organized, registered, and accounted for.
+          </p>
+          <div class="btn-row">
+            <a href="#about" class="btn btn-primary">Explore Services</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+
+        <figure class="hero-visual" aria-label="Illustration uniting structured software grids and acoustic harmonic waves">
+          <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heroSvgTitle">
+            <title id="heroSvgTitle">Geometric diagram representing software systems and music publishing harmony</title>
+            <!-- Subtle architectural grid -->
+            <g stroke="#E3DFD6" stroke-width="1">
+              <line x1="30" y1="40" x2="390" y2="40" />
+              <line x1="30" y1="90" x2="390" y2="90" />
+              <line x1="30" y1="140" x2="390" y2="140" />
+              <line x1="30" y1="190" x2="390" y2="190" />
+              <line x1="30" y1="240" x2="390" y2="240" />
+              <line x1="75" y1="20" x2="75" y2="265" />
+              <line x1="150" y1="20" x2="150" y2="265" />
+              <line x1="225" y1="20" x2="225" y2="265" />
+              <line x1="300" y1="20" x2="300" y2="265" />
+              <line x1="375" y1="20" x2="375" y2="265" />
+            </g>
+
+            <!-- Structured system nodes (Software) -->
+            <rect x="48" y="64" width="54" height="52" rx="8" fill="#1B4D4B" fill-opacity="0.1" stroke="#1B4D4B" stroke-width="1.5" />
+            <rect x="123" y="114" width="54" height="52" rx="8" fill="#1B4D4B" fill-opacity="0.14" stroke="#1B4D4B" stroke-width="1.5" />
+            <path d="M102 90 H112 V140 H123" stroke="#1B4D4B" stroke-width="1.5" stroke-linecap="round" />
+
+            <!-- Harmonic waveform (Music Publishing) -->
+            <path
+              d="M30 190 C 80 190, 95 100, 145 140 C 195 180, 220 72, 270 140 C 312 198, 340 120, 390 120"
+              stroke="#9C6B3B"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M30 206 C 86 206, 108 134, 162 162 C 216 190, 240 112, 290 162 C 328 200, 352 146, 390 146"
+              stroke="#1B4D4B"
+              stroke-width="1.6"
+              stroke-dasharray="4 5"
+              stroke-linecap="round"
+              opacity="0.7"
+            />
+
+            <!-- Key points -->
+            <circle cx="75" cy="90" r="4.5" fill="#1B4D4B" />
+            <circle cx="150" cy="140" r="4.5" fill="#1B4D4B" />
+            <circle cx="270" cy="140" r="6" fill="#9C6B3B" />
+            <circle cx="270" cy="140" r="14" stroke="#9C6B3B" stroke-width="1.2" opacity="0.45" />
+            <circle cx="345" cy="134" r="4.5" fill="#9C6B3B" />
+
+            <!-- Baseline bars (Catalog / Metadata) -->
+            <rect x="225" y="216" width="145" height="6" rx="3" fill="#DFDBD2" />
+            <rect x="225" y="216" width="96" height="6" rx="3" fill="#1B4D4B" />
+            <rect x="225" y="232" width="118" height="6" rx="3" fill="#DFDBD2" />
+            <rect x="225" y="232" width="72" height="6" rx="3" fill="#9C6B3B" />
+          </svg>
+          <figcaption class="hero-visual-caption mono">
+            <span>Systems &amp; Architecture</span>
+            <span>Catalog &amp; Rights</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About / Overview -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label mono">00 / Overview</span>
+            <h2 class="section-title serif">Two specialties, <em>one disciplined mindset.</em></h2>
+          </div>
+          <p class="section-intro">
+            Great software and dependable music publishing administration rely on the same foundation: clean structure, accurate metadata, transparent ownership, and consistent follow-through. Wild Frontier, LLC. brings senior-level attention directly to both domains.
+          </p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card tech">
+            <div>
+              <span class="pillar-tag">01 &middot; Technology</span>
+              <h3 class="serif">IT &amp; Software Consulting</h3>
+              <p>
+                Architecture design, custom software engineering, workflow automation, and practical technical advisory tailored for growing businesses and independent product teams.
+              </p>
+            </div>
+            <a href="#consulting" class="pillar-link">
+              View consulting capabilities <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <article class="pillar-card music">
+            <div>
+              <span class="pillar-tag">02 &middot; Publishing</span>
+              <h3 class="serif">Music Publishing Administration</h3>
+              <p>
+                Organized catalog stewardship, works documentation, rights registration coordination, royalty statement reconciliation, and licensing inquiry handling.
+              </p>
+            </div>
+            <a href="#publishing" class="pillar-link">
+              View publishing services <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Software Consulting -->
+    <section id="consulting" class="section tech-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label section-label-tech mono">01 / IT &amp; Software Consulting</span>
+            <h2 class="section-title serif">Pragmatic systems designed for <em>real operations.</em></h2>
+          </div>
+          <p class="section-intro">
+            We partner with teams to solve concrete engineering problems—simplifying legacy processes, integrating cloud tools, and shipping maintainable software without unnecessary complexity.
+          </p>
+        </div>
+
+        <div class="capability-grid">
+          <div class="capability-item">
+            <span class="capability-num mono">01.1</span>
+            <h3>Software Architecture &amp; Development</h3>
+            <p>End-to-end design and implementation of web applications, internal tools, and API integrations built for clarity and long-term maintainability.</p>
+          </div>
+          <div class="capability-item">
+            <span class="capability-num mono">01.2</span>
+            <h3>Cloud &amp; Workspace Modernization</h3>
+            <p>Pragmatic guidance on cloud infrastructure, Google Workspace environments, deployment pipelines, and lightweight static or serverless web platforms.</p>
+          </div>
+          <div class="capability-item">
+            <span class="capability-num mono">01.3</span>
+            <h3>Data Pipelines &amp; Workflow Automation</h3>
+            <p>Eliminating repetitive manual work through structured spreadsheets, automated reporting scripts, metadata validation, and cross-system syncing.</p>
+          </div>
+          <div class="capability-item">
+            <span class="capability-num mono">01.4</span>
+            <h3>Technical Advisory &amp; Prototyping</h3>
+            <p>Independent second opinions on vendor selection, build-versus-buy decisions, system audits, and rapid prototypes to validate product concepts early.</p>
+          </div>
+        </div>
+
+        <div class="venture-bar">
+          <div class="venture-bar-copy">
+            <strong>Featured Independent Product &mdash; DailyDebits</strong>
+            <p>An exam-aligned certification preparation platform offering practice exams and detailed answer rationales for professional candidates.</p>
+          </div>
+          <a href="https://www.dailydebits.com/" target="_blank" rel="noopener noreferrer" class="venture-link">
+            Visit DailyDebits <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music Publishing -->
+    <section id="publishing" class="section music-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label section-label-music mono">02 / Music Publishing Administration</span>
+            <h2 class="section-title serif">Accurate records for <em>modern catalogs.</em></h2>
+          </div>
+          <p class="section-intro">
+            Publishing royalties depend on precision behind the scenes. We apply structured data discipline to catalog documentation, registrations, and ongoing rights administration.
+          </p>
+        </div>
+
+        <div class="capability-grid">
+          <div class="capability-item">
+            <span class="capability-num mono">02.1</span>
+            <h3>Catalog &amp; Metadata Management</h3>
+            <p>Centralized documentation of musical works, writer splits, publishing shares, ISWC/ISRC identifiers, and ownership histories so catalogs stay audit-ready.</p>
+          </div>
+          <div class="capability-item">
+            <span class="capability-num mono">02.2</span>
+            <h3>Rights &amp; Registration Coordination</h3>
+            <p>Preparing clean metadata packages and tracking work registrations across performance, mechanical, and digital rights organizations worldwide.</p>
+          </div>
+          <div class="capability-item">
+            <span class="capability-num mono">02.3</span>
+            <h3>Royalty Reconciliation &amp; Reporting</h3>
+            <p>Organizing incoming royalty statements, identifying missing credits or discrepancies, and producing clear summaries for rights holders.</p>
+          </div>
+          <div class="capability-item">
+            <span class="capability-num mono">02.4</span>
+            <h3>Licensing &amp; Inquiry Management</h3>
+            <p>Coordinating administrative workflows for synchronization, mechanical, and catalog clearance requests with timely documentation.</p>
+          </div>
+        </div>
+
+        <p class="subtle-note">
+          <strong>Licensing &amp; Publishing Inquiries:</strong> Wild Frontier, LLC. manages select independent publishing catalogs and administrative engagements. For clearance requests, split verification, or catalog administration discussions, please use the contact section below.
+        </p>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label mono">03 / Our Approach</span>
+            <h2 class="section-title serif">Clear standards across <em>every engagement.</em></h2>
+          </div>
+          <p class="section-intro">
+            Whether shipping a software system or organizing decades of song metadata, we focus on rigor, direct communication, and work that stays clean years after handoff.
+          </p>
+        </div>
+
+        <div class="approach-grid">
+          <article class="approach-card">
+            <span class="mono">Principle 01</span>
+            <h3 class="serif">Structured &amp; Verifiable</h3>
+            <p>Clean records, reproducible workflows, and unambiguous documentation. You always know how a system operates and how rights data is organized.</p>
+          </article>
+          <article class="approach-card">
+            <span class="mono">Principle 02</span>
+            <h3 class="serif">Independent &amp; Direct</h3>
+            <p>Direct collaboration with decision-makers—no layered account management, unnecessary tooling lock-in, or bloated retainer overhead.</p>
+          </article>
+          <article class="approach-card">
+            <span class="mono">Principle 03</span>
+            <h3 class="serif">Built for Longevity</h3>
+            <p>Favoring proven, sustainable foundations—static-first reliability for software and accurate, future-proof catalogs for music rights.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-label mono">04 / Contact</span>
+          <h2 class="section-title serif">Start a <em>conversation.</em></h2>
+          <p class="section-intro" style="margin-top: 16px;">
+            Reach out for software consulting engagements, music publishing administration, licensing inquiries, or general questions about Wild Frontier, LLC.
+          </p>
+
+          <div class="contact-detail-list">
+            <div class="contact-detail-row">
+              <div>
+                <span class="contact-detail-label mono">Direct Email</span>
+                <a href="mailto:contact@wfrnt.com" class="contact-email-val" id="contactEmailLink">contact@wfrnt.com</a>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn">Copy email</button>
+            </div>
+            <div class="contact-detail-row">
+              <div>
+                <span class="contact-detail-label mono">Focus Areas</span>
+                <span>IT &amp; Software Consulting &middot; Music Publishing Administration</span>
+              </div>
+            </div>
+            <div class="contact-detail-row">
+              <div>
+                <span class="contact-detail-label mono">Domain</span>
+                <span>wfrnt.com &middot; United States (Central Time)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Prepare an Inquiry</h3>
+          <p class="contact-card-sub">Compose your message below to open a pre-addressed draft in your email client—keeping your communication direct and spam-free.</p>
+
+          <form id="inquiryForm">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="senderName">Your Name</label>
+                <input id="senderName" name="name" type="text" placeholder="Jane Doe" required />
+              </div>
+              <div class="field">
+                <label for="senderOrg">Company / Catalog (optional)</label>
+                <input id="senderOrg" name="org" type="text" placeholder="Organization name" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inquiryTopic">Inquiry Topic</label>
+              <select id="inquiryTopic" name="topic">
+                <option value="IT & Software Consulting">IT &amp; Software Consulting</option>
+                <option value="Music Publishing Administration">Music Publishing Administration</option>
+                <option value="Licensing / Clearance Inquiry">Licensing / Clearance Inquiry</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="inquiryMessage">Message</label>
+              <textarea id="inquiryMessage" name="message" placeholder="Briefly describe your project, catalog, or question..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Open in Email App <span aria-hidden="true">&rarr;</span>
+            </button>
+            <p class="form-hint" id="formStatus" role="status" aria-live="polite">
+              No personal data is stored on this website. Submitting opens your default email app.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="year">2026</span> Wild Frontier, LLC. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#consulting">Software Consulting</a>
+        <a href="#publishing">Music Publishing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var EMAIL = "contact@wfrnt.com";
+
+      // Footer year
+      var yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Mobile navigation toggle
+      var menuToggle = document.getElementById("menuToggle");
+      var mobileNav = document.getElementById("mobileNav");
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = mobileNav.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        mobileNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileNav.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Copy email button
+      var copyBtn = document.getElementById("copyEmailBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(function () {
+              copyBtn.textContent = "Copied";
+              setTimeout(function () {
+                copyBtn.textContent = "Copy email";
+              }, 2000);
+            }).catch(function () {
+              copyBtn.textContent = EMAIL;
+            });
+          } else {
+            copyBtn.textContent = EMAIL;
+          }
+        });
+      }
+
+      // Mailto inquiry composer (zero backend / spam database)
+      var form = document.getElementById("inquiryForm");
+      var status = document.getElementById("formStatus");
+      if (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var name = document.getElementById("senderName").value.trim();
+          var org = document.getElementById("senderOrg").value.trim();
+          var topic = document.getElementById("inquiryTopic").value;
+          var message = document.getElementById("inquiryMessage").value.trim();
+
+          var subject = "[wfrnt.com] " + topic + (org ? " — " + org : "");
+          var bodyLines = [
+            "Name: " + name,
+            org ? "Company / Catalog: " + org : null,
+            "Topic: " + topic,
+            "",
+            message
+          ].filter(function (line) { return line !== null; });
+
+          var mailtoUrl =
+            "mailto:" +
+            encodeURIComponent(EMAIL) +
+            "?subject=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(bodyLines.join("\n"));
+
+          window.location.href = mailtoUrl;
+          if (status) {
+            status.textContent = "Opening your email draft addressed to " + EMAIL + ".";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
